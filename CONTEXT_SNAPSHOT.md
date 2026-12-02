@@ -4,17 +4,16 @@
 
 ## Папка и репозиторий
 - Рабочая директория: `d:\Жавдат\autoservice-uz`
+- GitHub репозиторий: `https://github.com/javdatproweb-ops/autoservice-uz`
 - Локальные скиллы проекта:
   - `.agents/skills/unslop`
   - `.agents/skills/frontend-design-skill`
 - Документация: `PRD.md`, `SPEC.md`, `TASKS.md`
 
-## Принятые архитектурные решения
-- Стек: Vite + React 19 + TypeScript + Tailwind CSS v4 + `motion` (`motion/react`) + Express 5 + Drizzle ORM + `@neondatabase/serverless`.
-- Дизайн-система: чистый диагностический бокс (`#F2F4F7` фон, `#FFFFFF` поверхности, `#0B57D0` диагностический синий акцент, шрифты `Unbounded` и `Onest` с `tabular-nums`, соблюдение правил `unslop` и `frontend-design-skill`).
-- Региональный стандарт: цены строго в узбекских сумах (`сум` / `UZS`), телефоны строго в формате `+998 (XX) XXX-XX-XX`.
-- ИИ-ассистент (справа снизу): поиск в таблице `knowledge_base` -> выдача ответа админки при наличии -> иначе запрос к `gemini-3.1-flash-lite` или `groq` и запись вопроса с ответом в БД Neon + редактирование и удаление сообщений.
-- Обратная связь и Telegram Mini App (`/tma`): сохранение заявок в `feedback_requests` (видны в `/admin`) и отправка в того же Telegram-бота через Bot API.
+## Выполненные этапы
+- **Этап 1 (выполнен и отправлен в GitHub)**: создан каркас Vite + React 19 + TypeScript + Tailwind CSS v4 + `motion` + Express + Drizzle + `@neondatabase/serverless`, подключены локальные скиллы, написаны `PRD.md`, `SPEC.md`, `TASKS.md`.
+- **Этап 2 (выполнен и отправлен в GitHub)**: реализована живая визуальная часть сайта автосервиса USTA AUTO в Ташкенте с анимациями `motion`, калькулятором ТО и прайсом строго в узбекских сумах (`UZS`), маской и валидацией номеров `+998 (XX) XXX-XX-XX`, фиксированным снизу справа ИИ-ассистентом (с редактированием и удалением сообщений), админ-панелью (`/admin`) и базовым экраном `/tma`. Актуализирован `TASKS.md`.
 
-## Текущий статус этапов
-- Этап 1: в процессе (установка пакетов, проверка сборки и первый пуш в GitHub).
+## Следующий этап
+- **Этап 3**: работа с облачной БД Neon через CLI (`npx neonctl`), создание таблиц `site_settings`, `services`, `knowledge_base`, `chat_messages`, `feedback_requests` и сидирование данных.
+- Статус Neon CLI: сохраненная OAuth-сессия `neonctl` истекла (`invalid_grant`), требуется повторный вход (`npx.cmd neonctl auth`) или `NEON_API_KEY`, а также ключи для Gemini 3.1 Flash Lite / Groq и Telegram-бота.
