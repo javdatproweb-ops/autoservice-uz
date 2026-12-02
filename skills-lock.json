@@ -1,0 +1,22 @@
+{
+  "skills": {
+    "frontend-design-skill": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "70aa0b6876c5a273ee7d33305f13068876084b3017c044758092308284ff723f",
+      "installMode": "copy",
+      "skillName": "frontend-design",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "computedHash": "4bbcb6719a8f0f6f7fb46752e1c360791d7758a837708e300a06fc7d6907938c",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/unslop/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
