@@ -5,18 +5,15 @@
 ## Папка и репозиторий
 - Рабочая директория: `d:\Жавдат\autoservice-uz`
 - GitHub репозиторий: `https://github.com/javdatproweb-ops/autoservice-uz`
-- Локальные скиллы проекта:
-  - `.agents/skills/unslop`
-  - `.agents/skills/frontend-design-skill`
-- Документация: `PRD.md`, `SPEC.md`, `TASKS.md`
+- Telegram-бот проекта: `@usta_auto_javdat_bot` (токен сохранен в локальном `.env`, исключенном из Git)
 
-## Выполненные этапы и обновления
-- **Этап 1 (выполнен и отправлен в GitHub)**: каркас приложения, локальные скиллы, документация `PRD.md`, `SPEC.md`, `TASKS.md`.
-- **Этап 2 + Авторский дизайн бота (выполнено и отправлено в GitHub)**:
-  - Сайт автосервиса USTA AUTO в Ташкенте с анимациями `motion`, прайсом и калькулятором ТО в узбекских сумах (`UZS`), маской узбекских номеров `+998 (XX) XXX-XX-XX`.
-  - Кастомный диагностический дизайн ИИ-бота `USTA OBD-BOT` (`src/components/BotEmblem.tsx`, `src/components/AiAssistantWidget.tsx`): тактильная приборная капсула запуска, шапка с технической сеткой, переключатель диагностических рубрик, встроенные карточки наряд-заказов внутри ответов бота, редактирование с пересчетом ответа и удаление сообщений.
-  - Кастомный дизайн мобильного приложения Telegram Mini App `/tma` (`src/pages/TelegramMiniAppPage.tsx`) и модуля карточек Telegram-бота (`server/telegramBot.ts`): живое табло 6 подъемников, нижний док с 4 вкладками, встроенный ИИ-бот, запись в бокс и интерактивный макет фирменного Telegram-бота.
-  - Подготовлена Drizzle-схема (`server/db/schema.ts`), клиент Neon (`server/db/client.ts`) и скрипт сидирования (`scripts/seed-neon.ts`).
+## Выполненные модули
+- **Этап 1 и Этап 2**: документация (`PRD.md`, `SPEC.md`, `TASKS.md`), локальные скиллы (`unslop`, `frontend-design-skill`), анимированный сайт автосервиса на `motion`, цены в `UZS`, маска `+998 (XX) XXX-XX-XX`, кастомный дизайн `USTA OBD-BOT` и интерфейса `/tma`.
+- **Серверный API и интерактивный Telegram-бот (`@usta_auto_javdat_bot`)**:
+  - `server/botInteractive.ts`: автоматическая установка описания и команд бота, живой пульт `/start` в Telegram с кнопками прайса в сумах, табло 6 подъемников, расчета ТО по авто, консультации ИИ-механика и быстрой записи, автопривязка `TELEGRAM_CHAT_ID` при первом сообщении клиента.
+  - `server/repository.ts` + `server/aiAgent.ts` + `server/app.ts`: маршруты CMS, CRUD прайса и БД вопросов, логика ИИ (`gemini-3.1-flash-lite` / `groq` с автозаписью новых вопросов-ответов в БД), редактирование и удаление сообщений, сквозная отправка обратной связи в админ-панель и в `@usta_auto_javdat_bot`.
 
-## Текущий блокер внешнего доступа для Этапа 3
-- Для создания и миграции реальной облачной БД **Neon через CLI (`npx.cmd neonctl`)** требуется обновить истекшую OAuth-сессию (`npx.cmd neonctl auth`) либо указать `NEON_API_KEY` (или готовую строку `DATABASE_URL`), а также ключи `GEMINI_API_KEY` / `GROQ_API_KEY` и `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`.
+## Что осталось для полного закрытия всех этапов
+- **Этап 3 (Neon CLI)**: авторизовать `neonctl` (`npx.cmd neonctl auth` или `NEON_API_KEY`), создать облачную БД Neon через CLI, применить `npm run db:push` и `npm run db:seed`.
+- **Этап 4 (Ключ ИИ)**: добавить `GEMINI_API_KEY` или `GROQ_API_KEY` в `.env` (реалтайм маршрутизация уже готова в `server/aiAgent.ts`).
+- **Этап 6 (E2E Playwright)**: прогнать полный набор сквозных E2E-тестов Playwright, финальный `lint`, `typecheck`, `build` и пуш в GitHub.

@@ -31,7 +31,7 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   promoBanner:
     'При записи через сайт или Telegram компьютерная проверка подвески на подъемнике проводится за 90 000 сум вместо 150 000 сум.',
   aiProvider: 'gemini',
-  telegramBotUsername: 'usta_auto_tashkent_bot',
+  telegramBotUsername: 'usta_auto_javdat_bot',
   updatedAt: new Date().toISOString(),
 };
 

@@ -21,7 +21,7 @@ export const siteSettingsTable = pgTable('site_settings', {
   aiProvider: text('ai_provider').notNull().default('gemini'),
   telegramBotUsername: text('telegram_bot_username')
     .notNull()
-    .default('usta_auto_tashkent_bot'),
+    .default('usta_auto_javdat_bot'),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 

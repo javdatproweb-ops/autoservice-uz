@@ -15,5 +15,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "drizzle.config.ts", "server", "scripts", "e2e", "src/data", "src/types"]
+  "include": ["vite.config.ts", "playwright.config.ts", "drizzle.config.ts", "server", "scripts", "e2e", "src/data", "src/types", "src/utils"]
 }
