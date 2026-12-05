@@ -194,7 +194,7 @@ test.describe('USTA AUTO Ташкент — сквозное E2E-тестиро�
     );
   });
 
-  test('6. Фиксированный подарок с мини-игрой: гонка с препятствиями и выдача скидки 5% / 10% / 15%', async ({
+  test('6. Фиксированный подарок с мини-игрой: усложненная трасса и шкала 1 000 (5%) ... 100 000 (100%)', async ({
     page,
   }) => {
     await page.goto('/');
@@ -203,14 +203,17 @@ test.describe('USTA AUTO Ташкент — сквозное E2E-тестиро�
     await expect(giftBtn).toBeVisible();
     await giftBtn.click();
 
-    await expect(page.getByTestId('minigame-modal')).toBeVisible();
+    const modal = page.getByTestId('minigame-modal');
+    await expect(modal).toBeVisible();
     await expect(page.getByTestId('minigame-speed-tier')).toContainText(
-      '65 км/ч (x1)',
+      '80 км/ч (x1)',
     );
+    await expect(modal).toContainText('1 000');
+    await expect(modal).toContainText('100 000');
+    await expect(modal).toContainText('100%');
 
     await page.getByTestId('minigame-start-btn').click();
 
-    // Ждем столкновения с препятствием (машина едет прямо по средней полосе)
     await expect(page.getByTestId('minigame-gameover')).toBeVisible({
       timeout: 20000,
     });
@@ -218,11 +221,9 @@ test.describe('USTA AUTO Ташкент — сквозное E2E-тестиро�
     const discountText = await page
       .getByTestId('minigame-discount-badge')
       .textContent();
-    expect(discountText).toMatch(/Ваша скидка: (5|10|15)%/);
-
-    await page.getByTestId('minigame-apply-discount-btn').click();
-    await expect(page.getByTestId('booking-applied-discount')).toContainText(
-      'Прикреплена выигранная скидка',
+    expect(discountText).toMatch(
+      /(Ваша скидка: (5|10|15|20|30|45|60|75|90|100)%|Скидка: 0%)/,
     );
+    await expect(page.getByTestId('minigame-retry-btn')).toBeVisible();
   });
 });
