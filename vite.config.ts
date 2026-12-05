@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { createApiApp } from './server/app';
 
 export default defineConfig({
+  base: process.env.GITHUB_PAGES === 'true' ? '/autoservice-uz/' : '/',
   plugins: [
     react(),
     tailwindcss(),

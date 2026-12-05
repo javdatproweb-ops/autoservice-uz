@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Header } from '../components/Header';
 import { HeroDiagnosticSection } from '../components/HeroDiagnosticSection';
 import { ServicesSection } from '../components/ServicesSection';
+import { MastersAndReviewsSection } from '../components/MastersAndReviewsSection';
 import { WorkflowAndFeedbackSection } from '../components/WorkflowAndFeedbackSection';
 import { Footer } from '../components/Footer';
 import { AiAssistantWidget } from '../components/AiAssistantWidget';
@@ -25,6 +26,7 @@ export function HomePage() {
       <main className="flex-1">
         <HeroDiagnosticSection onSelectPresetForBooking={handlePresetSelect} />
         <ServicesSection onPickServiceForBooking={setBookingService} />
+        <MastersAndReviewsSection />
         <WorkflowAndFeedbackSection
           prefillCarModel={bookingCar}
           prefillService={bookingService}

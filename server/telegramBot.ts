@@ -43,6 +43,9 @@ export async function sendFeedbackToTelegramBot(
   order: FeedbackRequest,
   settings: SiteSettings,
 ): Promise<boolean> {
+  if (process.env.NODE_ENV === 'test') {
+    return true;
+  }
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
   if (!token || !chatId) {

@@ -335,5 +335,20 @@ export function createApiApp() {
     res.json(result);
   });
 
+  app.get('/api/admin/integrations', (_req, res) => {
+    res.json({
+      neonConnected: Boolean(
+        process.env.DATABASE_URL?.trim() &&
+          !process.env.DATABASE_URL.includes('ep-example'),
+      ),
+      geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      groqConfigured: Boolean(process.env.GROQ_API_KEY?.trim()),
+      telegramTokenConfigured: Boolean(process.env.TELEGRAM_BOT_TOKEN?.trim()),
+      telegramChatIdBound: Boolean(process.env.TELEGRAM_CHAT_ID?.trim()),
+      publicAppUrl:
+        process.env.PUBLIC_APP_URL || 'https://autoservice-uz-javdat.netlify.app',
+    });
+  });
+
   return app;
 }

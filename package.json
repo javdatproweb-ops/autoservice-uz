@@ -13,6 +13,8 @@
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed-neon.ts",
+    "neon:init": "node scripts/neon-cli.mjs",
+    "deploy:netlify": "npx netlify-cli deploy --build --prod",
     "test:e2e": "playwright test"
   },
   "dependencies": {

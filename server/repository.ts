@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { asc, desc, eq, sql } from 'drizzle-orm';
 import { getDb } from './db/client';
+import { ensureNeonSchemaReady } from './db/bootstrapNeon';
 import {
   chatMessagesTable,
   feedbackRequestsTable,
@@ -284,6 +285,7 @@ export async function getFeedbackList(): Promise<FeedbackRequest[]> {
 }
 
 export async function getBootstrapPayload(sessionId?: string) {
+  await ensureNeonSchemaReady().catch(() => false);
   const dbConnected = Boolean(getDb());
   const [settings, services, knowledgeBase, allChatMessages, feedbackRequests] =
     await Promise.all([
