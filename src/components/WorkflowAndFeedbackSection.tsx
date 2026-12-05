@@ -8,9 +8,12 @@ import {
   toTelHref,
 } from '../utils/formatters';
 
+import type { WonDiscount } from './GiftMiniGameWidget';
+
 interface WorkflowAndFeedbackSectionProps {
   prefillCarModel: string;
   prefillService: string;
+  appliedDiscount?: WonDiscount | null;
 }
 
 const REPAIR_STEPS = [
@@ -39,6 +42,7 @@ const REPAIR_STEPS = [
 export function WorkflowAndFeedbackSection({
   prefillCarModel,
   prefillService,
+  appliedDiscount = null,
 }: WorkflowAndFeedbackSectionProps) {
   const { settings, services, submitFeedback } = useAppData();
 
@@ -88,13 +92,16 @@ export function WorkflowAndFeedbackSection({
 
     setIsSubmitting(true);
     try {
+      const discountNote = appliedDiscount
+        ? `[Скидка мини-игры: -${appliedDiscount.percent}% | Промокод ${appliedDiscount.code} (${appliedDiscount.score} очков)] `
+        : '';
       const result = await submitFeedback({
         clientName: clientName.trim(),
         phone,
         carModel: carModel.trim() || 'Не указана',
         serviceTitle: serviceTitle.trim() || 'Консультация мастера',
         preferredTime: preferredTime.trim() || 'По согласованию',
-        comment: comment.trim(),
+        comment: `${discountNote}${comment.trim()}`.trim(),
         origin: 'web',
       });
 
@@ -233,6 +240,19 @@ export function WorkflowAndFeedbackSection({
                   className="space-y-4"
                   noValidate
                 >
+                  {appliedDiscount ? (
+                    <div
+                      data-testid="booking-applied-discount"
+                      className="px-4 py-3 rounded-xl bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs sm:text-sm font-semibold flex items-center justify-between gap-2"
+                    >
+                      <span>
+                        Прикреплена выигранная скидка -{appliedDiscount.percent}% (промокод {appliedDiscount.code})
+                      </span>
+                      <span className="text-xs bg-white/80 px-2 py-0.5 rounded">
+                        {appliedDiscount.score} очков
+                      </span>
+                    </div>
+                  ) : null}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label

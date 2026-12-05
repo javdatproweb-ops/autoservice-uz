@@ -13,6 +13,10 @@ import {
 } from 'lucide-react';
 import { BotEmblem } from '../components/BotEmblem';
 import { AiAssistantWidget } from '../components/AiAssistantWidget';
+import {
+  GiftMiniGameWidget,
+  type WonDiscount,
+} from '../components/GiftMiniGameWidget';
 import { useAppData } from '../context/AppDataContext';
 import { CAR_PRESETS, SERVICE_CATEGORY_LABELS } from '../data/initialData';
 import {
@@ -78,6 +82,7 @@ export function TelegramMiniAppPage() {
   const [comment, setComment] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [bookingSent, setBookingSent] = useState<boolean>(false);
+  const [tmaDiscount, setTmaDiscount] = useState<WonDiscount | null>(null);
 
   const tgWebApp = typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined;
   const isInsideTelegram = Boolean(tgWebApp?.initData);
@@ -116,13 +121,17 @@ export function TelegramMiniAppPage() {
       return;
     }
 
+    const discountTag = tmaDiscount
+      ? `[Скидка игры: -${tmaDiscount.percent}% (${tmaDiscount.code})] `
+      : '';
+
     await submitFeedback({
       clientName: clientName.trim(),
       phone,
       carModel: activeCar.model,
       serviceTitle: selectedService,
       preferredTime: selectedSlot,
-      comment: comment.trim(),
+      comment: `${discountTag}${comment.trim()}`.trim(),
       origin: 'telegram_mini_app',
     });
 
@@ -138,6 +147,7 @@ export function TelegramMiniAppPage() {
     selectedSlot,
     submitFeedback,
     tgWebApp,
+    tmaDiscount,
   ]);
 
   useEffect(() => {
@@ -383,6 +393,11 @@ export function TelegramMiniAppPage() {
                     <h2 className="text-base font-bold text-[#12161c] font-sans tracking-normal">
                       Быстрая запись на подъемник
                     </h2>
+                    {tmaDiscount ? (
+                      <div className="px-3 py-2 rounded-xl bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-semibold">
+                        Активна скидка -{tmaDiscount.percent}% (промокод {tmaDiscount.code})
+                      </div>
+                    ) : null}
 
                     <div>
                       <label className="block text-xs font-semibold text-[#12161c] mb-1">
@@ -570,6 +585,15 @@ export function TelegramMiniAppPage() {
             ) : null}
           </AnimatePresence>
         </main>
+
+        <GiftMiniGameWidget
+          compactInTma
+          onApplyDiscount={(disc) => {
+            setTmaDiscount(disc);
+            setBookingSent(false);
+            setActiveTab('booking');
+          }}
+        />
 
         {/* Нижний док навигации с анимацией layoutId */}
         <nav className="bg-[#10151c] border-t border-[#1e293b] px-2 py-2 grid grid-cols-4 gap-1 shrink-0">

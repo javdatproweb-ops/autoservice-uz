@@ -6,6 +6,10 @@ import { MastersAndReviewsSection } from '../components/MastersAndReviewsSection
 import { WorkflowAndFeedbackSection } from '../components/WorkflowAndFeedbackSection';
 import { Footer } from '../components/Footer';
 import { AiAssistantWidget } from '../components/AiAssistantWidget';
+import {
+  GiftMiniGameWidget,
+  type WonDiscount,
+} from '../components/GiftMiniGameWidget';
 
 export function HomePage() {
   const [bookingCar, setBookingCar] = useState<string>(
@@ -13,6 +17,9 @@ export function HomePage() {
   );
   const [bookingService, setBookingService] = useState<string>(
     'Плановое ТО: замена моторного масла и 3 фильтров',
+  );
+  const [appliedDiscount, setAppliedDiscount] = useState<WonDiscount | null>(
+    null,
   );
 
   function handlePresetSelect(carModel: string, serviceSummary: string) {
@@ -30,9 +37,11 @@ export function HomePage() {
         <WorkflowAndFeedbackSection
           prefillCarModel={bookingCar}
           prefillService={bookingService}
+          appliedDiscount={appliedDiscount}
         />
       </main>
       <Footer />
+      <GiftMiniGameWidget onApplyDiscount={setAppliedDiscount} />
       <AiAssistantWidget />
     </div>
   );

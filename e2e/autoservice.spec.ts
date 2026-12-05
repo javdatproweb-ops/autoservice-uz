@@ -193,4 +193,36 @@ test.describe('USTA AUTO Ташкент — сквозное E2E-тестиро�
       'Telegram Mini App',
     );
   });
+
+  test('6. Фиксированный подарок с мини-игрой: гонка с препятствиями и выдача скидки 5% / 10% / 15%', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const giftBtn = page.getByTestId('gift-game-trigger');
+    await expect(giftBtn).toBeVisible();
+    await giftBtn.click();
+
+    await expect(page.getByTestId('minigame-modal')).toBeVisible();
+    await expect(page.getByTestId('minigame-speed-tier')).toContainText(
+      '65 км/ч (x1)',
+    );
+
+    await page.getByTestId('minigame-start-btn').click();
+
+    // Ждем столкновения с препятствием (машина едет прямо по средней полосе)
+    await expect(page.getByTestId('minigame-gameover')).toBeVisible({
+      timeout: 20000,
+    });
+
+    const discountText = await page
+      .getByTestId('minigame-discount-badge')
+      .textContent();
+    expect(discountText).toMatch(/Ваша скидка: (5|10|15)%/);
+
+    await page.getByTestId('minigame-apply-discount-btn').click();
+    await expect(page.getByTestId('booking-applied-discount')).toContainText(
+      'Прикреплена выигранная скидка',
+    );
+  });
 });
